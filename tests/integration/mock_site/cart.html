@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Mock Cart</title></head>
+<body>
+  <div id="cart-list"></div>
+  <button data-test="checkout" id="checkout-button" type="button">Checkout</button>
+  <script src="common.js"></script>
+  <script>
+    var byName = {};
+    PRODUCTS.forEach(function (p) { byName[p.name] = p; });
+
+    function render() {
+      var cart = getCart();
+      var list = document.getElementById("cart-list");
+      list.innerHTML = "";
+      cart.forEach(function (name) {
+        var product = byName[name];
+        var item = document.createElement("div");
+        item.setAttribute("data-test", "inventory-item");
+        item.innerHTML =
+          '<div data-test="inventory-item-name">' + product.name + "</div>" +
+          '<div data-test="inventory-item-price">' + money(product.price) + "</div>" +
+          '<button data-test="remove-' + slug(product.name) + '" type="button">Remove</button>';
+        list.appendChild(item);
+      });
+    }
+
+    document.getElementById("cart-list").addEventListener("click", function (event) {
+      var button = event.target.closest("button");
+      if (!button) return;
+      var item = button.closest('[data-test="inventory-item"]');
+      var name = item.querySelector('[data-test="inventory-item-name"]').textContent;
+      setCart(getCart().filter(function (n) { return n !== name; }));
+      render();
+    });
+
+    document.getElementById("checkout-button").addEventListener("click", function () {
+      window.location.href = "checkout-step-one.html";
+    });
+
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "standard": {
+    "username": "standard_user"
+  },
+  "locked": {
+    "username": "locked_out_user"
+  }
+}

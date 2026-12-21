@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Mock Checkout Step Two</title></head>
+<body>
+  <div id="summary-list"></div>
+  <div data-test="subtotal-label" id="subtotal-label"></div>
+  <button data-test="finish" id="finish-button" type="button">Finish</button>
+  <script src="common.js"></script>
+  <script>
+    var byName = {};
+    PRODUCTS.forEach(function (p) { byName[p.name] = p; });
+
+    function render() {
+      var cart = getCart();
+      var list = document.getElementById("summary-list");
+      list.innerHTML = "";
+      var total = 0;
+      cart.forEach(function (name) {
+        var product = byName[name];
+        total += product.price;
+        var item = document.createElement("div");
+        item.setAttribute("data-test", "inventory-item");
+        item.innerHTML =
+          '<div data-test="inventory-item-name">' + product.name + "</div>" +
+          '<div data-test="inventory-item-price">' + money(product.price) + "</div>";
+        list.appendChild(item);
+      });
+      document.getElementById("subtotal-label").textContent = "Item total: " + money(total);
+    }
+
+    document.getElementById("finish-button").addEventListener("click", function () {
+      window.location.href = "checkout-complete.html";
+    });
+
+    render();
+  </script>
+</body>
+</html>

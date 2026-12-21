@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Mock Checkout Step One</title></head>
+<body>
+  <input data-test="firstName" id="firstName" type="text">
+  <input data-test="lastName" id="lastName" type="text">
+  <input data-test="postalCode" id="postalCode" type="text">
+  <button data-test="continue" id="continue-button" type="button">Continue</button>
+  <div data-test="error" id="error" style="display:none;"></div>
+  <script src="common.js"></script>
+  <script>
+    document.getElementById("continue-button").addEventListener("click", function () {
+      var first = document.getElementById("firstName").value;
+      var last = document.getElementById("lastName").value;
+      var postal = document.getElementById("postalCode").value;
+      var errorEl = document.getElementById("error");
+      function showError(message) {
+        errorEl.textContent = message;
+        errorEl.style.display = "block";
+      }
+      if (!first) { showError("Error: First Name is required"); return; }
+      if (!last) { showError("Error: Last Name is required"); return; }
+      if (!postal) { showError("Error: Postal Code is required"); return; }
+      errorEl.style.display = "none";
+      window.location.href = "checkout-step-two.html";
+    });
+  </script>
+</body>
+</html>
